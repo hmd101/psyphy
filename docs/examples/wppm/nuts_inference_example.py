@@ -99,7 +99,7 @@ _parser.add_argument(
     "--from-fit",
     action="store_true",
     help="skip MAP and NUTS; rebuild every figure and diagnostic from the "
-    "cached fit for this mode (see fit_path). Needs no GPU.",
+    "cached fit for this mode (see fit_path). Doesn't need a GPU.",
 )
 _args = _parser.parse_args()
 MODE = _args.mode
@@ -379,7 +379,7 @@ def load_fit(model, ref_points, truth_params):
 print("[1/7] Setting up ground-truth WPPM and simulating data...")
 
 task = OddityTask(config=OddityTaskConfig(num_samples=MC_SAMPLES, bandwidth=BANDWIDTH))
-noise = GaussianNoise(sigma=0.1)
+noise = GaussianNoise()
 
 truth_prior = Prior(
     input_dim=INPUT_DIM,
