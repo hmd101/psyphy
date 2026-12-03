@@ -1,0 +1,460 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) modules/2.4-20250724   2) openblas/single-0.3.29
+/mnt/home/hdettki/code/psyphy/src/psyphy/__init__.py
+152e286 Time each stage of the Hong reproduction, Monte Carlo against the fast likelihood
+Wed Dec  2 00:32:38 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.10              KMD Version: 615.71.10     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 PCIe               On  |   00000000:34:00.0 Off |                    0 |
+| N/A   28C    P0             44W /  350W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== GPU
+{
+ "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "python": "3.12.9",
+ "jax": "0.11.0",
+ "jaxlib": "0.11.0",
+ "devices": [
+  "cuda:0"
+ ],
+ "matmul_precision": "None",
+ "x64": true,
+ "os_cpu_count": 64,
+ "usable_cpus": 8,
+ "OMP_NUM_THREADS": "8",
+ "XLA_FLAGS": null,
+ "JAX_PLATFORMS": null,
+ "cpu_model": "Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz",
+ "gpu": "NVIDIA H100 PCIe, 615.71.10, 81559 MiB",
+ "git_commit": ""
+}
+
+##### 0 fetch | - | rep 0
+OSF k27js sub1 (CH) -> /mnt/home/hdettki/.cache/psyphy/hong2025/sub1
+  skip  trial_data_pooled_by_type_sub1.csv
+  skip  Bestfit_W_sub1.csv
+  skip  Thres_ellipses_sub1.csv
+##### 0 fetch | - | rep 0: 0.90 s (savefig 0.00 s)
+
+##### 1 exact check | - | rep 0
+
+=== Stage 1: psyphy's Sigma(W_org) vs the published field ===
+  skipped (re-run with --noise-ellipses to download the 68 MB table)
+##### 1 exact check | - | rep 0: 0.00 s (savefig 0.00 s)
+
+##### 2 thresholds W_org | mc | rep 0
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 1.05 %, max 5.89 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | mc | rep 0: 10.66 s (savefig 0.19 s)
+
+##### 2 thresholds W_org | fast | rep 0
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 0.68 %, max 2.22 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | fast | rep 0: 2.65 s (savefig 0.11 s)
+
+##### 2 thresholds W_org | mc | rep 1
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 1.05 %, max 5.89 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | mc | rep 1: 5.21 s (savefig 0.11 s)
+
+##### 2 thresholds W_org | fast | rep 1
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 0.68 %, max 2.22 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | fast | rep 1: 2.13 s (savefig 0.12 s)
+
+##### 3 refit | fast | rep 0
+
+=== Stage 3: refit from a prior sample (mode=full) ===
+  trials: 6000 (p_correct=0.7077)
+  restart 0: loss 1.05867 -> 0.51158  (4.3s)
+  restart 1: loss 0.62660 -> 0.50330  (2.5s)
+  restart 2: loss 0.61961 -> 0.50365  (2.6s)
+  saved hong2025_fast_neural_full_fit.npz
+
+  --- fitted vs published field, 49 grid points ---
+    rel_frobenius_median      0.1172
+    rel_frobenius_rms         0.1393
+    rel_frobenius_max         0.2836
+    area_ratio_median         0.9925
+    angle_err_deg_median      2.6097
+    nbs_median                0.9990
+    nbs_min                   0.9914
+  saved hong2025_fast_neural_full_ellipses.png
+  saved hong2025_fast_neural_full_learning_curve.png
+##### 3 refit | fast | rep 0: 10.50 s (savefig 0.20 s)
+
+##### 3 refit | mc | rep 0
+
+=== Stage 3: refit from a prior sample (mode=full) ===
+  trials: 6000 (p_correct=0.7077)
+  restart 0: loss 1.12754 -> 0.55474  (55.8s)
+  restart 1: loss 0.62820 -> 0.50475  (54.2s)
+  restart 2: loss 0.62233 -> 0.50468  (54.4s)
+  saved hong2025_full_fit.npz
+
+  --- fitted vs published field, 49 grid points ---
+    rel_frobenius_median      0.1201
+    rel_frobenius_rms         0.1288
+    rel_frobenius_max         0.3135
+    area_ratio_median         0.9652
+    angle_err_deg_median      3.0342
+    nbs_median                0.9990
+    nbs_min                   0.9882
+  saved hong2025_full_ellipses.png
+  saved hong2025_full_learning_curve.png
+##### 3 refit | mc | rep 0: 165.13 s (savefig 0.21 s)
+
+##### 4 thresholds our fit | mc | rep 0
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.02 %, max 18.18 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | mc | rep 0: 5.35 s (savefig 0.12 s)
+
+##### 4 thresholds our fit | fast | rep 0
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.03 %, max 18.10 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | fast | rep 0: 1.99 s (savefig 0.12 s)
+
+##### 4 thresholds our fit | mc | rep 1
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.02 %, max 18.18 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | mc | rep 1: 5.21 s (savefig 0.11 s)
+
+##### 4 thresholds our fit | fast | rep 1
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.03 %, max 18.10 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | fast | rep 1: 2.22 s (savefig 0.11 s)
+
+##### 5 bootstrap envelope | mc | rep 0
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | mc | rep 0: 6.11 s (savefig 0.41 s)
+
+##### 5 bootstrap envelope | fast | rep 0
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | fast | rep 0: 2.89 s (savefig 0.39 s)
+
+##### 5 bootstrap envelope | mc | rep 1
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | mc | rep 1: 6.34 s (savefig 0.39 s)
+
+##### 5 bootstrap envelope | fast | rep 1
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | fast | rep 1: 2.89 s (savefig 0.39 s)
+
+| stage | likelihood | rep | total s | savefig s | compute s |  (cluster-gpu)
+|---|---|---|---|---|---|
+| 0 fetch | - | 0 | 0.9 | 0.0 | 0.9 |
+| 1 exact check | - | 0 | 0.0 | 0.0 | 0.0 |
+| 2 thresholds W_org | mc | 0 | 10.66 | 0.19 | 10.47 |
+| 2 thresholds W_org | fast | 0 | 2.65 | 0.11 | 2.53 |
+| 2 thresholds W_org | mc | 1 | 5.21 | 0.11 | 5.09 |
+| 2 thresholds W_org | fast | 1 | 2.13 | 0.12 | 2.02 |
+| 3 refit | fast | 0 | 10.5 | 0.2 | 10.3 |
+| 3 refit | mc | 0 | 165.13 | 0.21 | 164.93 |
+| 4 thresholds our fit | mc | 0 | 5.35 | 0.12 | 5.23 |
+| 4 thresholds our fit | fast | 0 | 1.99 | 0.12 | 1.88 |
+| 4 thresholds our fit | mc | 1 | 5.21 | 0.11 | 5.09 |
+| 4 thresholds our fit | fast | 1 | 2.22 | 0.11 | 2.11 |
+| 5 bootstrap envelope | mc | 0 | 6.11 | 0.41 | 5.7 |
+| 5 bootstrap envelope | fast | 0 | 2.89 | 0.39 | 2.5 |
+| 5 bootstrap envelope | mc | 1 | 6.34 | 0.39 | 5.95 |
+| 5 bootstrap envelope | fast | 1 | 2.89 | 0.39 | 2.5 |
+
+wrote /mnt/home/hdettki/timing/wppm/stage_timing_cluster-gpu.json
+=== CPU, same node
+{
+ "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "python": "3.12.9",
+ "jax": "0.11.0",
+ "jaxlib": "0.11.0",
+ "devices": [
+  "cpu:0"
+ ],
+ "matmul_precision": "None",
+ "x64": true,
+ "os_cpu_count": 64,
+ "usable_cpus": 8,
+ "OMP_NUM_THREADS": "8",
+ "XLA_FLAGS": null,
+ "JAX_PLATFORMS": "cpu",
+ "cpu_model": "Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz",
+ "gpu": "NVIDIA H100 PCIe, 615.71.10, 81559 MiB",
+ "git_commit": ""
+}
+
+##### 0 fetch | - | rep 0
+OSF k27js sub1 (CH) -> /mnt/home/hdettki/.cache/psyphy/hong2025/sub1
+  skip  trial_data_pooled_by_type_sub1.csv
+  skip  Bestfit_W_sub1.csv
+  skip  Thres_ellipses_sub1.csv
+##### 0 fetch | - | rep 0: 0.81 s (savefig 0.00 s)
+
+##### 1 exact check | - | rep 0
+
+=== Stage 1: psyphy's Sigma(W_org) vs the published field ===
+  skipped (re-run with --noise-ellipses to download the 68 MB table)
+##### 1 exact check | - | rep 0: 0.00 s (savefig 0.00 s)
+
+##### 2 thresholds W_org | mc | rep 0
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 1.05 %, max 5.89 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | mc | rep 0: 327.09 s (savefig 0.12 s)
+
+##### 2 thresholds W_org | fast | rep 0
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 0.68 %, max 2.22 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | fast | rep 0: 2.05 s (savefig 0.11 s)
+
+##### 2 thresholds W_org | mc | rep 1
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 1.05 %, max 5.89 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | mc | rep 1: 327.17 s (savefig 0.12 s)
+
+##### 2 thresholds W_org | fast | rep 1
+
+=== Stage 2: threshold contours (Figure 2B) from W_org ===
+  reference points : 49
+  semi-axis error  : median 0.68 %, max 2.22 %
+  settings         : n_theta=16, n_length=1000, mc=2000
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_thresholds.png
+##### 2 thresholds W_org | fast | rep 1: 1.89 s (savefig 0.11 s)
+
+##### 3 refit | fast | rep 0
+
+=== Stage 3: refit from a prior sample (mode=full) ===
+  trials: 6000 (p_correct=0.7077)
+  restart 0: loss 1.05867 -> 0.51158  (17.6s)
+  restart 1: loss 0.62660 -> 0.50330  (16.9s)
+  restart 2: loss 0.61961 -> 0.50365  (17.2s)
+  saved hong2025_fast_neural_full_fit.npz
+
+  --- fitted vs published field, 49 grid points ---
+    rel_frobenius_median      0.1172
+    rel_frobenius_rms         0.1393
+    rel_frobenius_max         0.2836
+    area_ratio_median         0.9925
+    angle_err_deg_median      2.6097
+    nbs_median                0.9990
+    nbs_min                   0.9914
+  saved hong2025_fast_neural_full_ellipses.png
+  saved hong2025_fast_neural_full_learning_curve.png
+##### 3 refit | fast | rep 0: 52.31 s (savefig 0.19 s)
+
+##### 4 thresholds our fit | mc | rep 0
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.02 %, max 18.18 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | mc | rep 0: 329.53 s (savefig 0.12 s)
+
+##### 4 thresholds our fit | fast | rep 0
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.03 %, max 18.10 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | fast | rep 0: 1.91 s (savefig 0.11 s)
+
+##### 4 thresholds our fit | mc | rep 1
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.02 %, max 18.18 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | mc | rep 1: 340.88 s (savefig 0.12 s)
+
+##### 4 thresholds our fit | fast | rep 1
+
+=== Stage 4: thresholds from OUR fitted weights (mode=full) ===
+  reference points : 49
+  semi-axis error  : median 4.03 %, max 18.10 %
+  (stage 2's error is inversion only; this one is fit + inversion)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_full_thresholds_end_to_end.png
+##### 4 thresholds our fit | fast | rep 1: 1.85 s (savefig 0.11 s)
+
+##### 5 bootstrap envelope | mc | rep 0
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | mc | rep 0: 344.60 s (savefig 0.40 s)
+
+##### 5 bootstrap envelope | fast | rep 0
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | fast | rep 0: 2.89 s (savefig 0.40 s)
+
+##### 5 bootstrap envelope | mc | rep 1
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | mc | rep 1: 350.68 s (savefig 0.40 s)
+
+##### 5 bootstrap envelope | fast | rep 1
+
+=== Stage 5: our thresholds vs the paper's bootstrap CI ===
+  bootstrap refits : 120 published, top 114 kept
+  inside the CI    : 49/49 reference points entirely, 100.0 % of all sampled directions
+  (full 120 spread : 49/49, for reference)
+OSF k27js calibration -> /mnt/home/hdettki/.cache/psyphy/hong2025/calibration
+  skip  M_2DWToRGB_DELL_02242025_copy.csv
+  saved hong2025_fast_neural_bootstrap_envelope.png
+##### 5 bootstrap envelope | fast | rep 1: 3.04 s (savefig 0.40 s)
+
+| stage | likelihood | rep | total s | savefig s | compute s |  (cluster-cpu)
+|---|---|---|---|---|---|
+| 0 fetch | - | 0 | 0.81 | 0.0 | 0.81 |
+| 1 exact check | - | 0 | 0.0 | 0.0 | 0.0 |
+| 2 thresholds W_org | mc | 0 | 327.09 | 0.12 | 326.97 |
+| 2 thresholds W_org | fast | 0 | 2.05 | 0.11 | 1.94 |
+| 2 thresholds W_org | mc | 1 | 327.17 | 0.12 | 327.05 |
+| 2 thresholds W_org | fast | 1 | 1.89 | 0.11 | 1.78 |
+| 3 refit | fast | 0 | 52.31 | 0.19 | 52.12 |
+| 4 thresholds our fit | mc | 0 | 329.53 | 0.12 | 329.41 |
+| 4 thresholds our fit | fast | 0 | 1.91 | 0.11 | 1.79 |
+| 4 thresholds our fit | mc | 1 | 340.88 | 0.12 | 340.76 |
+| 4 thresholds our fit | fast | 1 | 1.85 | 0.11 | 1.74 |
+| 5 bootstrap envelope | mc | 0 | 344.6 | 0.4 | 344.19 |
+| 5 bootstrap envelope | fast | 0 | 2.89 | 0.4 | 2.5 |
+| 5 bootstrap envelope | mc | 1 | 350.68 | 0.4 | 350.28 |
+| 5 bootstrap envelope | fast | 1 | 3.04 | 0.4 | 2.64 |
+
+wrote /mnt/home/hdettki/timing/wppm/stage_timing_cluster-cpu.json

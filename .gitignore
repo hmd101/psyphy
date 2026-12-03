@@ -67,3 +67,6 @@ docs/examples/wppm/plots/nuts_vs_map_comparison.jpg
 docs/examples/wppm/plots/nuts_threshold_band.jpg
 docs/examples/wppm/plots/nuts_trace_sigma.png
 docs/examples/wppm/plots/nuts_convergence_sigma.png
+
+
+*.log
