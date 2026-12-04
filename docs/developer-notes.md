@@ -10,8 +10,6 @@ for someone using the library). The tutorials under
 
 ## The log density uses one frozen PRNG key
 
-**Symbols:** [`NUTSSampler`](reference/inference.md#psyphy.inference.NUTSSampler)
-(`logdensity_key_seed`), [`OddityTask`](reference/model.md#psyphy.model.OddityTask).
 **Checked updated:** 2026-10-27
 
 **What we wanted.** Gradient-based samplers assume the log density is a fixed function of
@@ -19,9 +17,9 @@ the parameters. BlackJAX's NUTS integrates a trajectory and then accepts or reje
 comparing energies along the way, which only means anything if the same parameters give the
 same density every time.
 
-**What psyphy does** `OddityTask` has no closed-form likelihood. It estimates
+**What psyphy does** [`OddityTask`](reference/model.md#psyphy.model.OddityTask) has no closed-form likelihood. It estimates
 $P(\text{correct})$ by simulating `mc_samples` noisy internal representations per trial, so
-two calls with different keys give slightly different answers. `NUTSSampler` freezes one key
+two calls with different keys give slightly different answers. [`NUTSSampler`](reference/inference.md#psyphy.inference.NUTSSampler) freezes one key
 (`logdensity_key_seed`) for the whole run, so the sampler sees a deterministic function.
 
 **Trade-offs:** The sampler explores the posterior implied by that one noise realization,
@@ -33,7 +31,6 @@ that is the main argument for building one.
 
 ## One covariance field object, built from any fit
 
-**Symbols:** [`WPPMCovarianceField`](reference/model.md#psyphy.model.WPPMCovarianceField).
 **Checked updated:** 2026-11-22
 
 **What we wanted.** After any fit, 1 object that gives the covariance field. Many of
@@ -48,7 +45,7 @@ give the same result:
 - the field object: `fields(X)` gives $\Sigma$ for every parameter set of a fit at every
   stimulus point in `X`, in 1 call
 
-`WPPMCovarianceField` is a wrapper around the model. It holds the model and the fit's N
+[`WPPMCovarianceField`](reference/model.md#psyphy.model.WPPMCovarianceField) is a wrapper around the model. It holds the model and the fit's N
 parameter sets, and calls `model.local_covariance` for each set and each point. The `vmap`s
 and the averages over samples happen inside it, so a scientist doesn't write them.
 
@@ -110,7 +107,6 @@ sample axis gets in the way.
 
 ## Diagnostics run on $\Sigma$, and take the posterior rather than samples
 
-**Symbols:** [`covariance_to_arviz`](reference/model.md#psyphy.model.covariance_to_arviz).
 **Last updated:** 2026-10-27
 
 **What we wanted.** Convergence diagnostics that report real failures and not artifacts of
@@ -118,23 +114,25 @@ the parameterization.
 
 **What psyphy does.** $W$ is identified only up to an orthogonal rotation of its embedding
 axis, so two chains can describe the same covariance field from different orientations.
-R-hat on $W$ calls that non-convergence. `covariance_to_arviz` evaluates $\Sigma$ at points
+R-hat on $W$ calls that non-convergence. [`covariance_to_arviz`](reference/model.md#psyphy.model.covariance_to_arviz) evaluates $\Sigma$ at points
 the caller chooses and hands ArviZ that instead, in an `xarray.DataTree` with dimensions
 `(chain, draw, point, quantity)`. It takes the posterior object rather than samples from it,
 because `posterior.sample(n)` pools the chains and R-hat needs to know which chain a sample
 came from.
 
 The sampler statistics ride along in ArviZ's `sample_stats` group, and each engine spells
-their keys the way ArviZ reads them. Every engine reports `acceptance_rate`. The rest
+their keys the way ArviZ reads them. `NUTSSampler` and every Metropolis-adjusted algorithm report `acceptance_rate`. The rest
 depend on the engine:
 
 - `NUTSSampler`: `diverging`, `energy`, `n_steps`
-- `MALASampler`: `is_accepted`
+- `BlackJAXSampler`: whichever of `is_accepted`, `diverging`, `energy` and `n_steps` the
+  BlackJAX algorithm reports. HMC reports all 4, MALA and the random walk `is_accepted`, and
+  MCLMC none, not even `acceptance_rate`
 
 A new engine that reports a divergence, an energy or a tree size has to use those
-spellings, or `az.plot_energy` and the divergence ticks on a trace plot will not find the
-statistics they draw. R-hat and effective sample size need only the draws, so they work
-the same for every engine.
+spellings, or otherwise, `az.plot_energy` and the divergence ticks on a trace plot won't find the
+statistics to draw. R-hat and effective sample size only need the draws, which is why they should work
+the same for every inference engine.
 
 **Trade-offs:** The caller has to choose evaluation points, which is why `points` has no
 default. The diagnostics then describe $\Sigma$ at those points rather than the parameters
@@ -144,12 +142,10 @@ themselves.
 
 ## MCMC engines share one chain loop, as functions
 
-**Symbols:** [`NUTSSampler`](reference/inference.md#psyphy.inference.NUTSSampler),
-[`MALASampler`](reference/inference.md#psyphy.inference.MALASampler).
-**Last updated:** 2026-11-17
+**Last updated:** 2026-12-01
 
 **What we wanted.** A second sampler without copying the 4 parts of a fit that have nothing
-to do with the sampler.
+to do with the sampler. Then any BlackJAX MCMC algorithm, with no psyphy class per algorithm.
 
 **What psyphy does.** The private module `psyphy.inference.mcmc` holds those parts:
 
@@ -158,22 +154,36 @@ to do with the sampler.
 - all chains vmapped, burn-in then sampling
 - the draws wrapped in an `MCMCPosterior`
 
-An engine builds its BlackJAX kernel and calls `_fit_chains` with it. `NUTSSampler` and
-`MALASampler` each subclass `InferenceEngine` only. The engines tune in different ways
-(window adaptation for NUTS, none for MALA), so each one tunes before it hands over the
-kernel.
+An engine builds its BlackJAX kernel and calls `_fit_chains` with it.
+[`NUTSSampler`](reference/inference.md#psyphy.inference.NUTSSampler) and
+[`BlackJAXSampler`](reference/inference.md#psyphy.inference.BlackJAXSampler) each subclass
+`InferenceEngine` only.
 
-**Trade-offs:** There is no public base class to subclass for a new sampler. A new engine
-goes into `psyphy.inference` next to the other two. We'd add a public base when someone
-outside psyphy needs to write one.
+- `NUTSSampler` tunes the step size and mass matrix with BlackJAX's window adaptation, then
+  builds the NUTS kernel from the tuned values
+- `BlackJAXSampler` takes a BlackJAX algorithm and its settings from the caller and builds
+  `algorithm(logdensity_fn, **settings)`, with no tuning. The only algorithms it knows by
+  name are `blackjax.hmc` and `blackjax.nuts`: a missing `inverse_mass_matrix` becomes
+  ones, 1 per entry of the parameters, which a caller would otherwise have to count
+
+NUTS at a fixed step size runs through both. `NUTSSampler(step_size=...)` samples $W$
+directly and caps the tree at 8 doublings. `BlackJAXSampler(blackjax.nuts, ...)` samples
+$z = W / \sigma_\text{prior}$ and keeps BlackJAX's cap of 10. `NUTSSampler` stays because
+its adaptive warmup is the default way to sample a WPPM, and `_run_fixed_kernel` has no
+tuning step.
+
+`_run_fixed_kernel` hands each chain a key at `kernel.init`. MCLMC draws its starting
+momentum from it, and the HMC family ignores it.
+
+**Trade-offs:** There is no public base class to subclass for a new sampler, and no tuning
+inside the loop. An algorithm that tunes during warmup either becomes its own engine in
+`psyphy.inference`, as NUTS did, or the caller tunes before the fit and passes the result in
+`settings`. We'd open the loop to a tuning step when someone needs one.
 
 ---
 
 ## A parameter source is one method, and a posterior extends it
 
-**Symbols:** [`ParameterSource`](reference/posterior.md#psyphy.posterior.ParameterSource),
-[`ParameterPosterior`](reference/posterior.md#psyphy.posterior.ParameterPosterior),
-[`Prior.sample`](reference/model.md#psyphy.model.Prior.sample).
 **Last updated:** 2026-10-28
 
 **What we wanted.** One type for "a thing we can draw parameters from", so that a prior
@@ -182,11 +192,11 @@ predictive check and a posterior predictive check are the same code called twice
 returned $n$, so nothing accepted both. Four docstrings in the source built prior draws in a
 Python loop and wrapped the result in an `MCMCPosterior` to get something samplable.
 
-**What psyphy does.** `ParameterSource` declares `sample(n, *, key)` and nothing else.
-`ParameterPosterior` extends it with `model`, so the parameter source protocol is the
+**What psyphy does.** [`ParameterSource`](reference/posterior.md#psyphy.posterior.ParameterSource) declares `sample(n, *, key)` and nothing else.
+[`ParameterPosterior`](reference/posterior.md#psyphy.posterior.ParameterPosterior) extends it with `model`, so the parameter source protocol is the
 narrower of the two. `params` is not on either: `MAPPosterior.params` is the fitted parameter
 set, and `MCMCPosterior.params` raises because the posterior holds samples (its
-`mean_params` is the mean of them). The protocol stays asymmetric: `WPPM` holds its `Prior`,
+`mean_params` is the mean of them). The protocol stays asymmetric: `WPPM` holds its [`Prior`](reference/model.md#psyphy.model.Prior),
 so a prior carrying a model back would close a cycle. Drawing parameters is the overlap prior and posteriors share.
 
 Three things stayed off the protocol:
